@@ -1782,7 +1782,10 @@ func (a *app) startWindow() {
 	if runtime.GOOS == "windows" {
 		// 12 秒后看 msedgewebview2.exe 起没起：进程不在 = 运行时没拉起来。
 		time.AfterFunc(12*time.Second, func() {
-			out, err := exec.Command("tasklist", "/FI", "IMAGENAME eq msedgewebview2.exe").CombinedOutput()
+			// 静默执行：不隐藏的话 GUI 进程拉起控制台命令会闪一个黑窗。
+			cmd := exec.Command("tasklist", "/FI", "IMAGENAME eq msedgewebview2.exe")
+			hideExecWindow(cmd)
+			out, err := cmd.CombinedOutput()
 			log.Printf("msedgewebview2 进程检测: err=%v out=%s", err, strings.TrimSpace(string(out)))
 		})
 	}

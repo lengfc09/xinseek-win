@@ -1,0 +1,10 @@
+# 构建产物
+/build/
+*.exe
+*.log
+*.zip
+*.dmg
+
+# 系统
+.DS_Store
+Thumbs.db
